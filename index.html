@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear 2027 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #fff0f6;
+  color: #a94d75;
+  overflow: hidden;
+}
+
+.scene {
+  display: none;
+  height: 100vh;
+  min-height: 550px;
+  width: 100%;
+  padding: 25px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: linear-gradient(145deg,#fff4f8,#fbd5e5,#fff0f6);
+  position: relative;
+  overflow-y: auto;
+}
+
+.scene.active {
+  display: flex;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(30px,8vw,48px);
+  margin: 18px 0;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+  max-width: 380px;
+}
+
+button {
+  border: 0;
+  padding: 14px 27px;
+  border-radius: 30px;
+  background: #d96c98;
+  color: white;
+  font-size: 15px;
+  margin-top: 25px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #e6a8c1;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.bow {
+  font-size: 55px;
+}
+
+.year {
+  display: flex;
+  gap: 12px;
+  font-family: Arial,sans-serif;
+  font-size: clamp(48px,14vw,95px);
+  font-weight: bold;
+  letter-spacing: -4px;
+}
+
+.old {
+  color: #c5a7b4;
+  animation: oldYear 2s forwards;
+}
+
+.new {
+  color: #d65e91;
+  opacity: 0;
+  transform: translateY(100px) scale(.5);
+  animation: newYear 1.5s 2s forwards;
+}
+
+@keyframes oldYear {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-130px) scale(.5); }
+}
+
+@keyframes newYear {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.box {
+  font-size: 105px;
+  cursor: pointer;
+  margin: 25px;
+  animation: bob 2s infinite alternate;
+}
+
+@keyframes bob {
+  to { transform: translateY(-12px) rotate(4deg); }
+}
+
+.letter {
+  display: none;
+  background: #fffafd;
+  border: 1px solid #edb3cb;
+  border-radius: 20px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 35px #e7b5ca;
+  margin: 15px 0;
+}
+
+.letter.show {
+  display: block;
+  animation: fadeIn 1s;
+}
+
+#typed {
+  white-space: pre-wrap;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.doll {
+  font-size: 145px;
+  margin: 25px;
+  transition: 1s;
+  filter: drop-shadow(0 10px 12px #d99bb5);
+}
+
+.doll.hugging {
+  transform: scale(1.2);
+}
+
+.kiss {
+  font-size: 45px;
+  animation: fly 1.5s infinite alternate;
+}
+
+@keyframes fly {
+  to { transform: translate(25px,-25px) rotate(15deg); }
+}
+
+.ending {
+  font-size: 16px;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="scene active" id="scene0">
+
+  <div class="bow">🎀</div>
+
+  <p>A little goodbye to the old year...</p>
+
+  <div class="year">
+    <span class="old">2026</span>
+    <span class="new">2027</span>
+  </div>
+
+  <h1 id="introText" style="opacity:0">
+    Hello, 2027! 💗
+  </h1>
+
+  <p id="introSub" style="opacity:0">
+    A new chapter begins...
+  </p>
+
+  <button id="startBtn" style="opacity:0"
+  onclick="nextScene(1)">
+    Enter My Surprise ♡
+  </button>
+
+</section>
+
+<!-- SCENE 1 -->
+<section class="scene" id="scene1">
+
+  <div class="bow">🎀</div>
+
+  <h1>Happy New Year, Babuuuuuuuu 😚💗</h1>
+
+  <p>
+    A new year, new memories and a little
+    surprise made especially for you.
+  </p>
+
+  <button onclick="nextScene(2)">
+    Open Your Surprise 💌
+  </button>
+
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="scene2">
+
+  <div class="bow">🎀</div>
+
+  <h1>A Little Love Box</h1>
+
+  <p>Something special is waiting inside...</p>
+
+  <div class="box" onclick="openBox()">🎁</div>
+
+  <p>Tap to open your gift 💗</p>
+
+  <div class="letter" id="letter">
+
+    <h2>Dear Babuuuu, 💌</h2>
+
+    <br>
+
+    <div id="typed"></div>
+
+    <button onclick="nextScene(3)">
+      One Last Surprise ♡
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="scene3">
+
+  <div class="bow">🎀</div>
+
+  <h1>A Hug Just For You</h1>
+
+  <div class="doll" id="doll">👩🏻‍🦰</div>
+
+  <p id="hugText">
+    Sending a little warmth your way...
+  </p>
+
+  <button onclick="giveHug()">
+    Receive Your Hug ♡
+  </button>
+
+  <div id="kiss" style="display:none">
+
+    <div class="kiss">💋</div>
+
+    <h2>And a little flying kiss!</h2>
+
+  </div>
+
+  <p class="ending">
+    Wishing you a beautiful 2027. 💗
+  </p>
+
+</section>
+
+<script>
+
+// INTRO ANIMATION
+
+setTimeout(() => {
+  document.getElementById("introText").style.opacity = "1";
+}, 3500);
+
+setTimeout(() => {
+  document.getElementById("introSub").style.opacity = "1";
+}, 4200);
+
+setTimeout(() => {
+  document.getElementById("startBtn").style.opacity = "1";
+}, 5000);
+
+
+// CHANGE SCENE
+
+function nextScene(n) {
+
+  document.querySelectorAll(".scene").forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  document.getElementById("scene" + n).classList.add("active");
+
+}
+
+
+// LOVE LETTER
+
+const message = `Happy New Year, Babuuuuuu 😚🌼💗
+
+May this year bring you endless happiness,
+beautiful memories and countless reasons to smile.
+
+I hope you achieve everything you dream of.
+Never stop believing in yourself
+
+ hum hamesha saath rahein or tujhe thoda dimag mile🥱🤧🧿💗
+
+Hamaare beech jitni bhi ladaiyan hon,
+hum hamesha ek doosre se pyaar karein
+aur ek doosre ko samjhein. 😘🤍
+
+Stay special. Stay happy.
+And always stay with me. 😚🌼🌼🌼🌼🌼my sunflower 🌻🌻♡`;
+
+let opened = false;
+
+function openBox() {
+
+  if (opened) return;
+
+  opened = true;
+
+  document.getElementById("letter").classList.add("show");
+
+  let i = 0;
+
+  const typed = document.getElementById("typed");
+
+  function type() {
+
+    if (i < message.length) {
+
+      typed.textContent += message.charAt(i);
+
+      i++;
+
+      setTimeout(type, 35);
+
+    }
+
+  }
+
+  type();
+
+}
+
+
+// FINAL HUG
+
+function giveHug() {
+
+  const doll = document.getElementById("doll");
+
+  doll.textContent = "🫂";
+
+  doll.classList.add("hugging");
+
+  document.getElementById("hugText").textContent =
+    "A warm hug, just for you! 💗";
+
+  document.getElementById("kiss").style.display = "block";
+
+}
+
+
+// FLOATING HEARTS
+
+setInterval(() => {
+
+  const heart = document.createElement("span");
+
+  heart.textContent = ["♡","💗","✨","💕"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.position = "fixed";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.bottom = "-30px";
+
+  heart.style.fontSize = "22px";
+
+  heart.style.pointerEvents = "none";
+
+  heart.style.zIndex = "10";
+
+  heart.style.transition =
+    "transform 6s linear, opacity 6s";
+
+  document.body.appendChild(heart);
+
+  requestAnimationFrame(() => {
+
+    heart.style.transform = "translateY(-110vh)";
+
+    heart.style.opacity = "0";
+
+  });
+
+  setTimeout(() => heart.remove(), 6500);
+
+}, 600);
+
+</script>
+
+</body>
+</html>
